@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hospital Microservices Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#172b4d;color:white;padding:24px;text-align:center}
+.container{max-width:1100px;margin:25px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:white;border-radius:10px;padding:18px;box-shadow:0 2px 8px #0002}
+.status{font-weight:bold}
+.ok{color:#16803c}
+button{background:#172b4d;color:white;border:0;padding:10px 16px;border-radius:6px;cursor:pointer}
+input{padding:10px;width:180px;border:1px solid #bbb;border-radius:5px}
+pre{background:#111827;color:#e5e7eb;padding:18px;border-radius:8px;overflow:auto}
+.links a{margin-right:15px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Hospital Management System</h1>
+<p>Containerized Microservices Dashboard</p>
+</header>
+
+<div class="container">
+<div class="grid">
+<div class="card"><h3>Patient Service</h3><p class="status ok">● Healthy</p><a href="http://localhost:8001/docs" target="_blank">Swagger</a></div>
+<div class="card"><h3>Doctor Service</h3><p class="status ok">● Healthy</p><a href="http://localhost:8002/docs" target="_blank">Swagger</a></div>
+<div class="card"><h3>Billing Service</h3><p class="status ok">● Healthy</p><a href="http://localhost:8003/docs" target="_blank">Swagger</a></div>
+<div class="card"><h3>Appointment Service</h3><p class="status ok">● Healthy</p><a href="/docs" target="_blank">Swagger</a></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>End-to-End Appointment Lookup</h2>
+<p>This request demonstrates communication with all four microservices.</p>
+<input id="appointmentId" type="number" value="1001">
+<button onclick="loadAppointment()">Get Appointment</button>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>Response</h2>
+<pre id="result">Click "Get Appointment" to start an end-to-end request.</pre>
+</div>
+</div>
+
+<script>
+async function loadAppointment(){
+    const id=document.getElementById("appointmentId").value;
+    const result=document.getElementById("result");
+    result.textContent="Loading...";
+    try{
+        const response=await fetch(`/appointments/${id}`);
+        const data=await response.json();
+        result.textContent=JSON.stringify(data,null,2);
+    }catch(error){
+        result.textContent="Request failed: "+error;
+    }
+}
+</script>
+</body>
+</html>
